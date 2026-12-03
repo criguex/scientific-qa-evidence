@@ -32,6 +32,11 @@ Por **Cristian Guerra Gómez**, ingeniero de QA de software, Medellín, Colombia
 >
 > **Qué no es.** No es matemática nueva ni una solución del problema del milenio: el problema sin fuerza externa, las alternativas (A) y (B) de Clay, sigue abierto. Todavía no lo ha revisado nadie con formación matemática.
 
+> [!NOTE]
+> **Otros revisaron estas demostraciones antes que yo, y eso es bueno.** El 8 de septiembre de 2026, Sebastián Rodrigo compiló el paquete de OpenAI, corrió Comparator y reportó solo los tres axiomas estándar ([Zulip de Lean](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Independent.20verification.20of.20OpenAI.20NavierStokesAndEuler), [repositorio](https://github.com/elmismisimoxhunca/NavierStokes-OpenAI-Verification)). Joachim Breitner contó que con-leche, el revisor de Lean con prueba de consistencia, acepta la prueba de Navier-Stokes ([Zulip de Lean](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/con-leche.2C.20a.20lean.20checker.20with.20a.20proof.20of.20consistency)). Bastounis, Circelli y Hansen sostienen que la verificación en Lean no garantiza por sí sola que la prueba siga el artículo escrito ([arXiv:2610.08144](https://arxiv.org/abs/2610.08144)).
+>
+> Este repositorio empezó el 20 de octubre de 2026 y no da un veredicto nuevo. Lo que aporta es el **método y la reproducibilidad**: cómo revisar una prueba formal como se revisa una entrega de software, y cómo mostrarlo para que cualquiera lo repita. Las pruebas se escriben antes de correrlas, el enunciado se cambia a propósito para demostrar que los controles lo notan, el puente con el texto de Clay se demuestra en Lean, cada corrida deja un recibo sellado, un comando imprime una huella y mis errores quedan en la bitácora.
+
 ## Compruébalo tú en cinco minutos
 
 1. Instala [Python](https://www.python.org/downloads/) 3.9 o más reciente.
@@ -148,7 +153,7 @@ Los cuatro criterios que todavía dicen no dependen de personas, no de máquinas
 
 - **Sin revisión de un matemático.** La conexión con el texto de Clay depende de una transcripción que nadie independiente ha revisado.
 - **No es independiente.** Todas las compilaciones de Lean corrieron en infraestructura que yo escogí (un equipo Linux y un contenedor en la nube operado por un agente de IA), y los reportes de reproducción hasta ahora vienen de personas que conozco.
-- **Solo tres implementaciones de kernel.** El kernel de Lean, nanoda y lean4lean revisaron las demostraciones; lean4lean se recompiló sobre v4.34.0-rc2, no sobre su toolchain upstream, y corrió en mi propio equipo. Que tres verificadores coincidan no dice nada sobre errores que nadie conoce todavía.
+- **Solo tres implementaciones de kernel, en mis corridas.** El kernel de Lean, nanoda y lean4lean revisaron las demostraciones (el autor de con-leche cuenta que también las acepta; aquí no lo he corrido); lean4lean se recompiló sobre v4.34.0-rc2, no sobre su toolchain upstream, y corrió en mi propio equipo. Que tres verificadores coincidan no dice nada sobre errores que nadie conoce todavía.
 - **Atado a una versión de Lean.** Las demostraciones no compilan sin cambios en Lean v4.34.0 ni en v4.35.0: los enunciados siguen compilando, pero el código de las pruebas se rompe por cambios en la API de Mathlib. Está en curso un port de las pruebas ([port de versión](experiments/version-port/RESULTS.es.md)).
 - **Fuera de alcance:** si la demostración en Lean sigue el artículo escrito de OpenAI, algo que [arXiv:2610.08144](https://arxiv.org/abs/2610.08144) discute.
 - **Pruebas numéricas pequeñas y sintéticas**, con mutantes gruesos, así que no hay una tasa de detección en el mundo real.

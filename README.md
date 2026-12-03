@@ -32,6 +32,11 @@ By **Cristian Guerra Gómez**, software QA engineer, Medellín, Colombia · [ORC
 >
 > **What this is not.** It is not new mathematics and not a solution of the Millennium Prize problem: the problem without external force, Clay's (A) and (B), remains open. Nobody with mathematical training has reviewed this work yet.
 
+> [!NOTE]
+> **Others checked these proofs before me, and that is good.** On 8 September 2026, Sebastián Rodrigo built OpenAI's package, ran Comparator and reported only the three standard axioms ([Lean Zulip](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Independent.20verification.20of.20OpenAI.20NavierStokesAndEuler), [repository](https://github.com/elmismisimoxhunca/NavierStokes-OpenAI-Verification)). Joachim Breitner reported that con-leche, the Lean checker with a consistency proof, accepts the Navier–Stokes proof ([Lean Zulip](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/con-leche.2C.20a.20lean.20checker.20with.20a.20proof.20of.20consistency)). Bastounis, Circelli and Hansen argued that Lean verification does not by itself guarantee that the proof matches the written paper ([arXiv:2610.08144](https://arxiv.org/abs/2610.08144)).
+>
+> This repository started on 20 October 2026 and gives no new verdict. What it adds is the **method and the reproducibility**: how to check a formal proof the way a software release is checked, and how to show it so that anyone can repeat it. Tests are written down before they run, the statement is mutated on purpose to prove that the checks notice, the bridge to Clay's own wording is proved in Lean, every run leaves a sealed receipt, one command prints a fingerprint, and my mistakes stay in the log.
+
 ## Check it yourself in five minutes
 
 1. Install [Python](https://www.python.org/downloads/) 3.9 or newer.
@@ -147,7 +152,7 @@ The four criteria that still say no depend on people, not machines: an expert re
 
 - **Not reviewed by a mathematician.** The link to Clay's text depends on a transcription that nobody independent has checked.
 - **Not independent.** All Lean builds ran on infrastructure I chose (one Linux host and one cloud container operated by an AI agent), and the reproduction reports so far come from people I know.
-- **Three kernel implementations only.** Lean's kernel, nanoda and lean4lean examined the proofs; lean4lean was rebuilt on v4.34.0-rc2, not on its upstream toolchain, and ran on my own host. Agreement between three checkers says nothing about bugs nobody knows yet.
+- **Three kernel implementations only, in my runs.** Lean's kernel, nanoda and lean4lean examined the proofs (con-leche's author reports that it accepts them too; I have not run it here); lean4lean was rebuilt on v4.34.0-rc2, not on its upstream toolchain, and ran on my own host. Agreement between three checkers says nothing about bugs nobody knows yet.
 - **Tied to one Lean release.** The proofs do not build unchanged on Lean v4.34.0 or v4.35.0: the statements still compile, but proof code breaks on Mathlib API changes. A port of the proofs is in progress ([version port](experiments/version-port/RESULTS.md)).
 - **Out of scope:** whether the Lean proof follows OpenAI's written paper, which [arXiv:2610.08144](https://arxiv.org/abs/2610.08144) disputes.
 - **Small, synthetic numerical tests** with coarse mutants, so no real-world detection rate.
