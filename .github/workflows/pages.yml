@@ -3,7 +3,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "animations/**", "docs/assets/flow-scene.gif", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -24,8 +24,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v5
+      # The site is site/ plus the interactive animation scenes (animations/*.html) and the one GIF a scene
+      # uses (../docs/assets/flow-scene.gif from animations/index.html), so their links work on the public page.
+      - name: Assemble the site with the animations
+        run: |
+          mkdir -p _site/animations _site/docs/assets
+          cp -R site/. _site/
+          cp animations/*.html animations/manifest.json _site/animations/
+          cp docs/assets/flow-scene.gif _site/docs/assets/
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
