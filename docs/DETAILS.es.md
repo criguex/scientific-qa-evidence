@@ -52,6 +52,20 @@ El método de prueba usado aquí sigue el método científico, y cada elemento t
 
 **Qué se puede afirmar.** Un método de QA aplicado con rigor científico (hipótesis registradas, controles, intentos de refutación, reproducibilidad completa) a la auditoría de un resultado matemático de alto perfil. **Lo que aún no se puede afirmar** es que el método detecte más que otros métodos en general. Para eso harían falta casos preparados por otra persona, una comparación justa con herramientas establecidas como in-toto y SLSA sobre los mismos fallos, más de un proyecto y una réplica independiente.
 
+## Qué se comprobó, completo
+
+Las respuestas que el README da en corto, aquí con todas sus cifras.
+
+| Pregunta | Respuesta | Registro |
+| --- | --- | --- |
+| ¿Compilan las demostraciones de OpenAI? | Sí. Cinco compilaciones desde el commit fijado de OpenAI `f9e8bc5`; las dos últimas (`lake --no-cache build`) compilaron localmente todas las dependencias de Lean, aunque se reutilizaron el toolchain de Lean y los binarios de los verificadores. Una recompilación posterior en la nube, el 2026-10-23 (609 de 609 módulos, salida 0), usó la caché de Mathlib. | [compilaciones](../evidence/formal/cd-validation/README.md), [recompilación en la nube](../evidence/lean-cloud-2026-10-23/README.md) |
+| ¿Las aceptan verificadores independientes? | Sí. Comparator, con el kernel de Lean y el verificador separado nanoda, aceptó Navier–Stokes (C), (D) y Euler en las cinco compilaciones. Terminaron las 18 pruebas. El 2026-11-24, lean4lean `0048ed7`, una tercera implementación del kernel, recompilado sobre v4.34.0-rc2 y no sobre su toolchain upstream v4.34.0, volvió a revisar desde cero los dos módulos de solución y terminó con código 0 (806.768 y 788.326 declaraciones). | [revalidación](../evidence/formal/cd-validation/README.md), [port de versión](../experiments/version-port/RESULTS.es.md) |
+| ¿El enunciado verificado es el publicado? | Sí. Seis cambios de un símbolo en el enunciado fueron rechazados, y un cambio solo en un comentario fue aceptado. Las 18 declaraciones coinciden tras normalización textual; la resolución de nombres no se verificó. | [mutantes](../evidence/formal/cd-validation/mutants/), [procedencia](../evidence/formal/statement-provenance/README.md) |
+| ¿Coincide con el texto del Instituto Clay? | De 16 cláusulas, 6 coinciden directamente, 9 coinciden mediante hechos estándar y 1 necesita una decisión humana. En Lean, los teoremas de OpenAI implican mi transcripción literal de (C) y (D) de Clay; nadie independiente ha revisado esa transcripción. | [revisión de riesgos](../evidence/formal/clay-lean-risk.md), [puentes](../bridges/README.md) |
+| ¿Qué significa que el verificador rechace algo? | Solo que «el enunciado cambió», no que «el teorema es falso». Se mostró con tres teoremas que Mathlib ya demuestra. | [controles con Mathlib](../experiments/mathlib-controls/RESULTS.md) |
+| ¿El procedimiento publicado revisa sus propios logs? | No. Un log cambiado dejó su resultado igual, y una comprobación contra hashes registrados al momento de correr lo detectó. Es práctica estándar en seguridad de la cadena de suministro (in-toto, SLSA); aquí se muestra como estudio de caso. | [revisión de recibos](../experiments/receipt-check/RESULTS.md) |
+| ¿Las pruebas numéricas detectan errores? | En nueve modelos sintéticos: 27 PASS · 54 KILLED · 3 SURVIVED por equipo, idénticos en macOS y Linux. Las 54 variantes eliminadas son 51 comportamientos eliminados distintos, y las 3 que sobreviven son cambios mínimos que se dejaron visibles a propósito. Todos los modelos son sintéticos; nada de esto es una medición empírica. | [evidencia numérica](../evidence/README.md) |
+
 ## Resultados en resumen
 
 | Pregunta | Resultado | Registro |

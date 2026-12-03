@@ -52,6 +52,20 @@ The testing method used here follows the scientific method, and every element ha
 
 **What can be claimed.** A QA method applied with scientific rigour (registered hypotheses, controls, attempts at refutation, full reproducibility) to the audit of a high-profile mathematical result. **What cannot be claimed yet** is that the method detects more than other methods in general. That would need cases prepared by someone else, a fair comparison with established tools such as in-toto and SLSA on the same faults, more than one project, and an independent replication.
 
+## What was checked, in full
+
+The answers that the README gives in short, here with every number.
+
+| Question | Answer | Record |
+| --- | --- | --- |
+| Do OpenAI's proofs build? | Yes. Five builds from OpenAI's pinned commit `f9e8bc5`; the last two (`lake --no-cache build`) compiled every Lean dependency locally, while the Lean toolchain and the checker binaries were reused. A later cloud rebuild on 2026-10-23 (609 of 609 modules, exit 0) used the Mathlib cache. | [builds](../evidence/formal/cd-validation/README.md), [cloud rebuild](../evidence/lean-cloud-2026-10-23/README.md) |
+| Do independent checkers accept them? | Yes. Comparator, with Lean's kernel and the separate checker nanoda, accepted Navier–Stokes (C), (D) and Euler on all five builds. All 18 checks finished. On 2026-11-24 lean4lean `0048ed7`, a third kernel implementation, rebuilt on v4.34.0-rc2 rather than on its upstream toolchain v4.34.0, replayed both solution modules from scratch and exited 0 (806,768 and 788,326 declarations). | [revalidation](../evidence/formal/cd-validation/README.md), [version port](../experiments/version-port/RESULTS.md) |
+| Is the checked statement the published one? | Yes. Six one-symbol changes to the statement were all refused, and a comment-only change was accepted. The 18 declarations match after textual normalization; name resolution was not verified. | [mutants](../evidence/formal/cd-validation/mutants/), [provenance](../evidence/formal/statement-provenance/README.md) |
+| Does it match the Clay Institute's text? | Of 16 clauses, 6 match directly, 9 match through standard facts and 1 needs a human decision. In Lean, OpenAI's theorems imply my literal transcription of Clay's (C) and (D); nobody independent has reviewed that transcription. | [risk review](../evidence/formal/clay-lean-risk.md), [bridges](../bridges/README.md) |
+| What does a refusal by the checker mean? | Only "the statement changed", not "the theorem is false". Shown on three theorems that Mathlib already proves. | [Mathlib controls](../experiments/mathlib-controls/RESULTS.md) |
+| Does the published procedure check its own logs? | No. A swapped log left its result unchanged, and a check against hashes recorded at run time caught it. This is standard supply-chain practice (in-toto, SLSA), shown here as a case study. | [receipt check](../experiments/receipt-check/RESULTS.md) |
+| Do the numerical tests catch bugs? | On nine synthetic models: 27 PASS · 54 KILLED · 3 SURVIVED per host, identical on macOS and Linux. The 54 killed variants are 51 distinct killed behaviors, and the 3 survivors are tiny changes kept visible on purpose. All models are synthetic; none of this is an empirical measurement. | [numerical evidence](../evidence/README.md) |
+
 ## Results at a glance
 
 | Question | Result | Record |
